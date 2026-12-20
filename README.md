@@ -9,7 +9,7 @@ A hosted MCP server for the Korean stock market (KOSPI·KOSDAQ): DART filings, f
 https://mcp.finquest.space/public/mcp
 ```
 
-[안내 페이지](https://mcp.finquest.space/) · [데모 영상 2분 27초](https://mcp.finquest.space/demo) · [웹 서비스](https://finquest.space/) · [Glama](https://glama.ai/mcp/connectors/space.finquest/finquest) · 공식 MCP 레지스트리 `space.finquest/finquest`
+[안내 페이지](https://mcp.finquest.space/) · [데모 영상 2분 27초](https://mcp.finquest.space/demo) · [웹 서비스](https://finquest.space/) · [Glama](https://glama.ai/mcp/connectors/space.finquest/finquest) · 공식 MCP 레지스트리 `space.finquest/korean-stock-mcp`
 
 English summary is [at the bottom](#english).
 
