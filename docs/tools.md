@@ -1,10 +1,10 @@
-# 도구 목록 (32개)
+# 도구 목록 (34개)
 
-공개판 서버(`https://mcp.finquest.space/public/mcp`)의 `tools/list` 응답에서 그대로 만든 목록입니다 (2026-12-10 기준).
+공개판 서버(`https://mcp.finquest.space/public/mcp`)의 `tools/list` 응답에서 그대로 만든 목록입니다 (2026-12-20 기준).
 
 ## `search` — 종목 찾기
 
-종목 찾기 — 이름·코드·업종·그룹명·테마어('방산', '2차전지' — 사업 설명에 그 말이 많은 회사 순). 보고서 문장은 search_filings. 사업 표 속 제품·고객 이름은 business_search.
+종목 찾기 — 이름·코드·업종·그룹명·테마어('방산', '2차전지' — 사업 설명에 그 말이 많은 회사 순). 보고서 문장은 search_filings. 사업 표 속 제품·고객 이름은 business_search. EN: find Korea stock by name, ticker, industry, theme.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 ## `rank` — 순위
 
-재무·주가 지표 하나로 전 종목 줄 세우기(소형주·이상치는 기본으로 거름) — 시가총액·배당수익률·주당배당·배당성향(연결·별도)·자사주 소각/매입(1년)·진행 중 자사주 매입 남은 금액(공시 기준, 시총 대비)·주주환원수익률·매출·영업이익·순이익·영업이익률·ROE·성장률·부채비율·이자보상배율·PER·PBR·주가 수익률·직원 수·평균 급여. 시장·업종·테마로 좁힘. '배당 많이 주는 회사', '자사주 소각 많이 한 회사' 같은 질문에. 조건 여러 개·가중 점수는 screen. 사업 지표는 business_rank.
+재무·주가 지표 하나로 전 종목 줄 세우기(소형주·이상치는 기본으로 거름) — 시가총액·배당수익률·주당배당·배당성향(연결·별도)·자사주 소각/매입(1년)·진행 중 자사주 매입 남은 금액(공시 기준, 시총 대비)·주주환원수익률·매출·영업이익·순이익·영업이익률·ROE·성장률·부채비율·이자보상배율·PER·PBR·주가 수익률·직원 수·평균 급여. 시장·업종·테마로 좁힘. '배당 많이 주는 회사', '자사주 소각 많이 한 회사' 같은 질문에. 조건 여러 개·가중 점수는 screen. 사업 지표는 business_rank. EN: ranking by dividend yield, market cap, ROE, PER, buyback.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -30,9 +30,31 @@
 | `min_opm` |  | 영업이익률(%) 하한 |
 | `limit` |  |  |
 
+## `stock_thesis` — 투자 판단·밸류·전망
+
+투자 판단·전망·밸류(DART·금융위) — 주가·EV, 분기 EBITDA·FCF, 가동률, 목표, 동종사 EV/EBITDA, 여신·소송 경보. EN: investment thesis, valuation, outlook, EV/EBITDA, FCF.
+
+| 입력 | 필수 | 설명 |
+|---|---|---|
+| `stock` | 예 | 종목코드(6자리) 또는 종목명 |
+| `detail` |  | 근거 상세 표 포함 |
+
+## `etf` — ETF 분석
+
+ETF 개요·시세·NAV·괴리율·기초지수(구성·역검색·중복은 프리미엄). EN: Korea ETF price, NAV, premium, underlying index.
+
+| 입력 | 필수 | 설명 |
+|---|---|---|
+| `view` |  | 개요·구성·역검색·중복 모드 |
+| `etf` |  | ETF 코드/명 |
+| `etfs` |  | overlap 2개 |
+| `stock` |  | reverse 종목 |
+| `offset` |  | 시작 행 |
+| `limit` |  |  |
+
 ## `company` — 종목 한눈에
 
-종목 한눈에 — 한 종목의 요약. 최근 정기보고서로 본 사업부문 구성(매출·영업이익·비중), 분기 실적 추이, 회사가 밝힌 최근 실적 변동 이유(원문 인용 + ), 사업 개요, 배당·자사주, 다가오는 배당 기준일. 모두 DART 공시 기반. sections 로만: relations(거래 관계)·outlook(전망·계획).
+종목 한눈에 — 한 종목의 요약. 최근 정기보고서로 본 사업부문 구성(매출·영업이익·비중), 분기 실적 추이, 회사가 밝힌 최근 실적 변동 이유(원문 인용), 사업 개요, 배당·자사주, 다가오는 배당 기준일. 모두 DART 공시 기반. sections 로만: relations(거래 관계)·outlook(전망·계획). EN: Korea stock company overview, segments, dividend.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -41,7 +63,7 @@
 
 ## `earnings` — 실적 변동 이유
 
-한 종목 한 분기 실적이 왜 바뀌었나(DART 정기보고서) — 매출·영업이익·순이익 YoY·QoQ, 부문별 증감, 회사가 쓴 변동 이유(원문 + [S#]). '영업이익이 왜 늘었어?' 같은 질문에. 전 종목 분기 실적은 earnings_season.
+한 종목 한 분기 실적이 왜 바뀌었나(DART 정기보고서) — 매출·영업이익·순이익 YoY·QoQ, 부문별 증감, 회사가 쓴 변동 이유(원문 + [S#]). '영업이익이 왜 늘었어?' 같은 질문에. 전 종목 분기 실적은 earnings_season. EN: quarterly earnings, why operating profit changed.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -50,7 +72,7 @@
 
 ## `business_trend` — 사업 지표 추이
 
-한 종목 사업 지표의 여러 분기·연도 추이(정기보고서를 이어 붙인 시계열). topic: sales(부문·품목·매출유형·내수/수출·지역 매출) · segment_pl(부문 매출·영업이익·자산) · sales_volume(물량) · sales_price(가격) · customers(고객) · channel(판매경로) · backlog(수주) · market_share(점유율) · market_size(시장 규모) · capacity/production/utilization(생산능력·실적·가동률) · raw_material_purchase/raw_material_price(원재료 매입·가격) · capex(시설투자) · rnd(연구개발비) · kpi(운영 지표) · 주석 segment·product_sales·region_sales·revenue_disagg·cost_by_nature·sga·inventory. 비우면 그 회사 topic 목록. 한 보고서를 쪼개 보기는 breakdown.
+한 종목 사업 지표의 여러 분기·연도 추이(정기보고서를 이어 붙인 시계열). topic: sales(부문·품목·매출유형·내수/수출·지역 매출) · segment_pl(부문 매출·영업이익·자산) · sales_volume(물량) · sales_price(가격) · customers(고객) · channel(판매경로) · backlog(수주) · market_share(점유율) · market_size(시장 규모) · capacity/production/utilization(생산능력·실적·가동률) · raw_material_purchase/raw_material_price(원재료 매입·가격) · capex(시설투자) · rnd(연구개발비) · kpi(운영 지표) · 주석 segment·product_sales·region_sales·revenue_disagg·cost_by_nature·sga·inventory. 비우면 그 회사 topic 목록. 한 보고서를 쪼개 보기는 breakdown. EN: segment, product, region revenue trend, capex.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -64,7 +86,7 @@
 
 ## `breakdown` — 사업 구성 쪼개 보기
 
-한 종목·한 보고서의 사업 표를 차원별로 쪼개 보기 — 매출·고객·물량·가격·수주·생산·원재료·투자를 부문·품목·매출유형·판매지역(내수/수출)·지역·고객·판매경로·법인별로: 금액·전년 값과 증감·비중, 공시한 계획·전망, 행 단위 표(제품·매출처·매입처·수주 프로젝트·연구과제·투자 계획). 맨 위에 차원·값 목록, where 로 좁힘(예: '판매지역=수출'). 표마다 기준(연결/별도)·법인·각주. topic 기본 sales. 여러 기간 추이는 business_trend.
+한 종목·한 보고서의 사업 표를 차원별로 쪼개 보기 — 매출·고객·물량·가격·수주·생산·원재료·투자를 부문·품목·매출유형·판매지역(내수/수출)·지역·고객·판매경로·법인별로: 금액·전년 값과 증감·비중, 공시한 계획·전망, 행 단위 표(제품·매출처·매입처·수주 프로젝트·연구과제·투자 계획). 맨 위에 차원·값 목록, where 로 좁힘(예: '판매지역=수출'). 표마다 기준(연결/별도)·법인·각주. topic 기본 sales. 여러 기간 추이는 business_trend. EN: revenue breakdown by product, export, customer, backlog.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -76,7 +98,7 @@
 
 ## `business_rank` — 사업 지표 순위
 
-사업 지표 하나로 전 종목 줄 세우기(사업보고서 '사업의 내용' 표에서 계산) — 수출 비중·최대 고객 매출 비중(고객 집중도)·평균 가동률·판가/원재료가 전년 대비·수주잔고÷매출(몇 년치 일감)·수주잔고 증가율·판매량/생산능력(증설)/생산 증가율·투자 계획 금액·매출 대비·연구개발비/매출·당사 시장점유율. 시장·업종·테마로 좁힘. '수출 비중 높은 회사', '수주잔고 많은 조선사' 같은 질문에. by 를 비우면 지표 목록. 재무·주가 지표는 rank.
+사업 지표 하나로 전 종목 줄 세우기(사업보고서 '사업의 내용' 표에서 계산) — 수출 비중·최대 고객 매출 비중(고객 집중도)·평균 가동률·판가/원재료가 전년 대비·수주잔고÷매출(몇 년치 일감)·수주잔고 증가율·판매량/생산능력(증설)/생산 증가율·투자 계획 금액·매출 대비·연구개발비/매출·당사 시장점유율. 시장·업종·테마로 좁힘. '수출 비중 높은 회사', '수주잔고 많은 조선사' 같은 질문에. by 를 비우면 지표 목록. 재무·주가 지표는 rank. EN: rank by export ratio, utilization, backlog, customer mix.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -92,7 +114,7 @@
 
 ## `business_search` — 사업 내용으로 회사 찾기
 
-사업보고서 표 속 이름으로 회사 찾기 — 부문·품목·브랜드·고객·원재료·지역·수주 프로젝트·발주처·매입처·연구과제에 검색어가 나오는 회사와 그 값(금액·전년 대비·비중). '현대자동차에 납품하는 회사', '리튬을 사는 회사', 'HBM 매출 있는 회사' 같은 질문에. 문장 검색은 search_filings.
+사업보고서 표 속 이름으로 회사 찾기 — 부문·품목·브랜드·고객·원재료·지역·수주 프로젝트·발주처·매입처·연구과제에 검색어가 나오는 회사와 그 값(금액·전년 대비·비중). '현대자동차에 납품하는 회사', '리튬을 사는 회사', 'HBM 매출 있는 회사' 같은 질문에. 문장 검색은 search_filings. EN: find companies by product, customer, supplier.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -105,7 +127,7 @@
 
 ## `filing` — 정기보고서 읽기
 
-한 종목 정기보고서(사업·반기·분기) 정리본을 원문대로 읽기 — 표준 양식 표·회사 설명·실적 변동 이유, 숫자마다 출처 [S#]. sections: drivers(변동 이유)·segment·product_sales·region_sales·cost_by_nature·sga·inventory·raw_materials·capacity·production·utilization·capex·rnd·market_share·backlog·texts(회사 설명·MD&A)·check(검증). list=true 면 보고서 목록.
+한 종목 정기보고서(사업·반기·분기) 정리본을 원문대로 읽기 — 표준 양식 표·회사 설명·실적 변동 이유, 숫자마다 출처 [S#]. sections: drivers(변동 이유)·segment·product_sales·region_sales·cost_by_nature·sga·inventory·raw_materials·capacity·production·utilization·capex·rnd·market_share·backlog·texts(회사 설명·MD&A)·check(검증). list=true 면 보고서 목록. EN: read DART annual or quarterly report, tables, MD&A text.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -117,7 +139,7 @@
 
 ## `search_filings` — 공시 문장 검색
 
-보고서 문장 검색(전 종목) — 회사가 쓴 실적 변동 이유(전 기간)·MD&A·최신 사업 설명. 'HBM', '판가 인상', '환율 효과'처럼 어떤 회사들이 어떤 이유를 대는지 찾을 때. 표 속 이름(고객·원재료)은 business_search.
+보고서 문장 검색(전 종목) — 회사가 쓴 실적 변동 이유(전 기간)·MD&A·최신 사업 설명. 'HBM', '판가 인상', '환율 효과'처럼 어떤 회사들이 어떤 이유를 대는지 찾을 때. 표 속 이름(고객·원재료)은 business_search. EN: full-text keyword search of DART filings.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -127,13 +149,15 @@
 | `since` |  | 이 날짜 이후 기간 끝 (YYYY-MM-DD) |
 | `direction` |  | 실적 변동 이유 중 이 방향만 (예: 원자재 가격 때문에 이익이 '감소') |
 | `metric` |  | 실적 변동 이유 중 이 지표만 (예: '영업이익', '매출액') |
+| `cause_tag` |  | 원인 태그(CA·VO·PR·CO 등) |
+| `dir` |  | 태그 방향 |
 | `sort` |  | 기본: 실적 변동 이유는 최신순, 사업 설명은 관련도순 |
 | `per_company` |  | 회사당 최대 결과 수 (기본 2, 최대 10) |
 | `limit` |  | 최대 결과 수 (최대 100) |
 
 ## `financials` — 재무 추이
 
-재무 추이 (억원, DART 정기보고서 주요계정 2015~). freq=A: 연간 매출·영업이익·순이익·성장률·이익률·자산·부채·자본·부채비율·ROE. freq=Q: 분기 매출·영업이익·순이익의 YoY·QoQ(4분기는 연간 − 3분기 누적). 둘 다 DART 전체 재무제표의 영업현금흐름·설비투자·FCF·배당 지급·자사주 취득·현금·차입금·순현금(모으는 중).
+재무 추이 (억원, DART 정기보고서 주요계정 2015~). freq=A: 연간 매출·영업이익·순이익·성장률·이익률·자산·부채·자본·부채비율·ROE. freq=Q: 분기 매출·영업이익·순이익의 YoY·QoQ(4분기는 연간 − 3분기 누적). 둘 다 DART 전체 재무제표의 영업현금흐름·설비투자·FCF·배당 지급·자사주 취득·현금·차입금·순현금(모으는 중). EN: financial statements, revenue, operating income.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -141,11 +165,11 @@
 | `freq` |  | A=연간(기본), Q=분기, both=연간+최근 분기 한 번에 |
 | `years` |  | 최근 N년 (기본 연간 8·분기 3) |
 | `statement` |  | 전체 계정표: 손익·재무상태·현금흐름 |
-| `basis` |  | 연결(기본) | 별도 — 모회사 단독 |
+| `basis` |  | 연결(기본) \| 별도 — 모회사 단독 |
 
 ## `valuation` — 밸류에이션
 
-싼가 비싼가 — 지금 PER·PBR·PSR·POR·FCF 수익률·배당수익률, 금융위 시세가 있는 약 2년의 월말 PER·PBR 밴드(최저·중앙·최고·지금 위치, 그때 나와 있던 실적 기준), 같은 업종 시총 상위와 비교(PER·PBR·ROE·이익률·성장·FCF·배당)와 중앙값. 주가는 금융위 시세, 재무는 DART.
+싼가 비싼가 — 지금 PER·PBR·PSR·POR·FCF 수익률·배당수익률, years 기간(기본 5년, 2020년~)의 월말 PER·PBR 밴드(최저·중앙·최고·지금 위치, 그때 나와 있던 실적 기준), 같은 거래소 업종에서 시가총액이 가까운 회사(모자라면 채우지 않음)와 비교(PER·PBR·ROE·이익률·성장·FCF·배당), 표의 회사(자기 포함) 중앙값. 주가는 금융위 시세, 재무는 DART. EN: valuation, cheap or expensive, P/E, P/B band, peers.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -155,7 +179,7 @@
 
 ## `compare` — 종목 비교
 
-여러 종목(2~12) 나란히 — 주가 흐름·밸류에이션·실적·성장·분기 실적·현금흐름·순현금·배당·사업 지표를 한 표로. columns 로 screen 의 칸을 골라 바꿀 수 있음. 주가는 금융위 시세, 재무는 DART.
+여러 종목(2~12) 나란히 — 주가 흐름·밸류에이션·실적·성장·분기 실적·현금흐름·순현금·배당·사업 지표를 한 표로. columns 로 screen 의 칸을 골라 바꿀 수 있음. 주가는 금융위 시세, 재무는 DART. EN: compare stocks side by side, peers.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -164,7 +188,7 @@
 
 ## `price` — 주가 흐름
 
-주가·ETF·ETN·우선주·지수 흐름(금융위 일별 종가, 다음 영업일 반영, 분할보정) — 여러 종목은 반드시 stocks=[...] 로 한 번에 조회(최대 30개, 종가·수익률·고저·MDD). 단건(stock)·지수(index=KOSPI|KOSDAQ|KOSPI200)는 기간 수익률·지수 대비·MDD·변동성 + 최근 봉(전체는 full=true).
+주가·ETF·ETN·우선주·지수 흐름(금융위 일별 종가, 다음 영업일 반영, 분할보정) — 여러 종목은 반드시 stocks=[...] 로 한 번에 조회(최대 30개, 종가·수익률·고저·MDD). 단건(stock)·지수(index=KOSPI|KOSDAQ|KOSPI200)는 기간 수익률·지수 대비·MDD·변동성 + 최근 봉(전체는 full=true). EN: Korea stock price history, returns, index, KOSPI, KOSDAQ.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -175,17 +199,18 @@
 | `to` |  |  |
 | `interval` |  | d=일(기본), w=주, m=월 — 1년↑은 w·m 권장 |
 | `limit` |  | 최근 N봉 (기본 120) |
-| `full` |  | true면 봉 표 전체(최대 3000). 기본은 성과는 전체 구간·표는 최근 봉만 |
+| `full` |  | true면 행 단위 페이징 출력. 기본은 성과는 전체·표는 최근 봉만 |
+| `offset` |  | full=true 시 시작 행 위치 |
 | `realtime` |  | true면 장중 현재가를 덧붙임 |
 | `intraday` |  | 이 날짜 분봉 (YYYY-MM-DD, 기본 5분봉 요약·전체 1분봉은 full=true) |
 
 ## `market` — 시장 한눈에
 
-시장 한눈에 — 전 거래일 코스피·코스닥·코스피200(등락·1개월·연초 대비), 상승·하락 종목 수, 업종 강약(시총 가중), 급등·급락·거래대금 상위, 52주 신고가·신저가, 그날 이후 수시공시(분류별 건수·큰 공급계약), 2주 안 배당기준일. 금융위 시세(다음 영업일 반영)와 DART 공시만.
+시장 한눈에 — 전 거래일 코스피·코스닥·코스피200(등락·1개월·연초 대비), 상승·하락 종목 수, 업종 강약(시총 가중), 급등·급락·거래대금 상위, 52주 신고가·신저가, 그날 이후 수시공시(분류별 건수·큰 공급계약), 2주 안 배당기준일. 금융위 시세(다음 영업일 반영)와 DART 공시만. EN: Korea stock market overview, index, gainers, losers.
 
 ## `screen` — 조건 검색·순위
 
-조건 여러 개로 전 종목(약 2,650) 거르기·줄 세우기, 여러 지표를 가중 점수로 합친 순위. 주가는 금융위 시세, 재무는 DART 주요계정, 배당·자사주는 공시, 사업 지표는 사업보고서. 금액 억원, 비율 %. 칸(col, 뜻·단위는 결과 머리와 틀린 칸 오류에): 기본: market,industry | 주가: close,mcap,mcap_total,chg,ret_1w,ret_1m,ret_3m,ret_6m,ret_1y,ret_ytd,high_52w,low_52w,from_high,from_low,ma20_gap,ma60_gap,ma200_gap,rsi14,vol_60d,mdd_1y,value_20d,value_ratio | 밸류: per,pbr,psr,por | 규모: fy,rev,op,ni,rev_ttm,op_ttm,ni_ttm,assets,equity | 수익성: opm,npm,roe,opm_ttm,roe_ttm,roa,gpm,sga_ratio | 성장: rev_growth,op_growth,ni_growth,rev_cagr_3y,op_cagr_3y,ni_cagr_3y,rev_cagr_5y,rev_up_years,profit_years | 분기: q_end,q_filed,rev_q,op_q,ni_q,opm_q,rev_yoy_q,op_yoy_q,ni_yoy_q,rev_qoq,op_qoq,op_turn,op_up_streak,rev_up_streak | 안정성: debt_ratio,icr,net_cash,net_cash_pct,cur_ratio,dso,dio | 현금흐름: cfo,cfi,cff,capex,fcf,fcf_yield,cfo_ni | 별도: ni_sep,debt_ratio_sep,payout_sep | 회사: employees,avg_salary,avg_tenure,auditor,audit_opinion,auditor_changed | 주주환원: dps,div_yield,div_yield_prev,div_special,payout,div_years,div_up_years,buyback_12m,cancel_12m,sh_yield,bb_open,bb_limit,bb_left,bb_left_pct,bb_end | 사업 지표: export_share,top_customer_share,utilization,asp_yoy,raw_price_yoy,price_spread,sga_leverage,backlog_to_sales,backlog_yoy,volume_yoy,capacity_yoy,production_yoy,capex_plan,capex_plan_to_sales,rnd_ratio,market_share. 예: filters [{col:'per',op:'between',value:0,value2:10},{col:'op_yoy_q',op:'>=',value:30}], sort 'roe' / score [{col:'per'},{col:'roe'}]. PER·PBR·부채비율·변동성은 기본 낮은 순.
+조건 여러 개로 전 종목(약 2,650) 거르기·줄 세우기, 여러 지표를 가중 점수로 합친 순위. 주가는 금융위 시세, 재무는 DART 주요계정, 배당·자사주는 공시, 사업 지표는 사업보고서. 금액 억원, 비율 %. 칸(col, 뜻·단위는 결과 머리와 틀린 칸 오류에): 기본: market,industry | 주가: close,mcap,mcap_total,chg,ret_1w,ret_1m,ret_3m,ret_6m,ret_1y,ret_ytd,high_52w,low_52w,from_high,from_low,ma20_gap,ma60_gap,ma200_gap,rsi14,vol_60d,mdd_1y,value_20d,value_ratio | 밸류: per,pbr,psr,por | 규모: fy,rev,op,ni,rev_ttm,op_ttm,ni_ttm,assets,equity | 수익성: opm,npm,roe,opm_ttm,roe_ttm,roa,gpm,sga_ratio | 성장: rev_growth,op_growth,ni_growth,rev_cagr_3y,op_cagr_3y,ni_cagr_3y,rev_cagr_5y,rev_up_years,profit_years | 분기: q_end,q_filed,rev_q,op_q,ni_q,opm_q,rev_yoy_q,op_yoy_q,ni_yoy_q,rev_qoq,op_qoq,op_turn,op_up_streak,rev_up_streak | 안정성: debt_ratio,icr,net_cash,net_cash_pct,cur_ratio,dso,dio | 현금흐름: cfo,cfi,cff,capex,fcf,fcf_yield,cfo_ni | 별도: ni_sep,debt_ratio_sep,payout_sep | 회사: employees,avg_salary,avg_tenure,auditor,audit_opinion,auditor_changed | 주주환원: dps,div_yield,div_yield_prev,div_max_share,dps_regular,div_yield_regular,div_special,payout,div_years,div_up_years,buyback_12m,cancel_12m,sh_yield,bb_open,bb_limit,bb_left,bb_left_pct,bb_end | 사업 지표: export_share,top_customer_share,utilization,asp_yoy,raw_price_yoy,price_spread,sga_leverage,backlog_to_sales,backlog_yoy,volume_yoy,capacity_yoy,production_yoy,capex_plan,capex_plan_to_sales,rnd_ratio,market_share. 예: filters [{col:'per',op:'between',value:0,value2:10},{col:'op_yoy_q',op:'>=',value:30}], sort 'roe' / score [{col:'per'},{col:'roe'}]. PER·PBR·부채비율·변동성은 기본 낮은 순. EN: stock screener, filter by P/E, ROE, growth, dividend.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -203,7 +228,7 @@
 
 ## `sectors` — 업종 한눈에
 
-업종 한눈에 — 거래소 업종별 회사 수·시가총액·수익률(1·3개월·1년, 시총 가중)·합산 PER·PBR·영업이익률·최근 분기 매출/영업이익 증감(전년 같은 분기 합계 대비)·시총 상위 회사. industry 를 주면 그 업종 요약 + 회사 목록. '어느 업종 실적이 좋아지나', '반도체 업종 PER', '업종별 수익률' 같은 질문에.
+업종 한눈에 — 거래소 업종별 회사 수·시가총액·수익률(1·3개월·1년, 시총 가중)·합산 PER·PBR·영업이익률·최근 분기 매출/영업이익 증감(전년 같은 분기 합계 대비)·시총 상위 회사. industry 를 주면 그 업종 요약 + 회사 목록. '어느 업종 실적이 좋아지나', '반도체 업종 PER', '업종별 수익률' 같은 질문에. EN: sector and industry comparison, returns, valuation.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -214,7 +239,7 @@
 
 ## `earnings_season` — 분기 실적 시즌
 
-전 종목의 한 분기 실적 모아 보기(한 종목은 earnings) — 합계(매출·영업이익 YoY, 증익 비율, 흑자·적자전환 수), 업종별 영업이익 증감 상·하위, 종목 목록(영업이익·매출·순이익 YoY·QoQ, 이익률, 제출일), by 로 정렬. kind: 증익·감익·흑자전환·적자전환, pending(아직 안 낸 회사)·prelim(잠정실적만, 제출 기한·남은 날 포함). '흑자전환한 회사', '아직 실적 안 낸 회사' 같은 질문에.
+전 종목의 한 분기 실적 모아 보기(한 종목은 earnings) — 합계(매출·영업이익 YoY, 증익 비율, 흑자·적자전환 수), 업종별 영업이익 증감 상·하위, 종목 목록(영업이익·매출·순이익 YoY·QoQ, 이익률, 제출일), by 로 정렬. kind: 증익·감익·흑자전환·적자전환, pending(아직 안 낸 회사)·prelim(잠정실적만, 제출 기한·남은 날 포함). '흑자전환한 회사', '아직 실적 안 낸 회사' 같은 질문에. EN: earnings season, all companies' results, turnaround.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -229,7 +254,7 @@
 
 ## `technicals` — 차트 기술적 분석
 
-차트 기술적 분석 — 한 종목의 일봉 1년에서 지지·저항 수준(구간), 추세선, 차트 패턴(쌍봉·헤드앤숄더 등), 매물대를 서버가 결정적으로 계산해 [T#] 와 id 로 돌려준다(좌표는 실제 고점·저점 꼬리에 맞춘 값). 각 선이 무슨 뜻인지, 분석 창 안의 공시(호재·악재)와 최근 큰 움직임의 외국인·기관 수급도 함께. '지지선 어디야', '차트 분석해 줘', '저항 뚫었어?' 같은 질문에. 가격은 결과의 [T#] 만 인용하고 직접 계산하지 마라. 선은 위치 서술이고 예측력은 없으니 오를지 내릴지 말하지 마라.
+차트 기술적 분석 — 한 종목의 일봉 1년에서 지지·저항 수준(구간), 추세선, 차트 패턴(쌍봉·헤드앤숄더 등), 매물대를 서버가 결정적으로 계산해 [T#] 와 id 로 돌려준다(좌표는 실제 고점·저점 꼬리에 맞춘 값). 각 선이 무슨 뜻인지, 분석 창 안의 공시와 최근 큰 움직임의 외국인·기관 수급도 함께. '지지선 어디야', '차트 분석해 줘', '저항 뚫었어?', '주가 흐름 어때' 같은 질문에. 가격은 결과의 [T#] 만 인용하고 직접 계산하지 마라. 선은 과거에 반응한 자리다(버팀 검증은 끝줄). EN: technical analysis, support, resistance, trend lines.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -238,7 +263,7 @@
 
 ## `price_events` — 주가 이벤트
 
-주가 이벤트 찾기 — 최근 N거래일(기본 5) 동안 전 종목에서 일어난 일: high_52w(52주 신고가(종가)), low_52w(52주 신저가(종가)), golden_cross(20일선이 60일선 위로), dead_cross(20일선이 60일선 아래로), volume_spike(거래대금 급증), up_streak(연속 상승), down_streak(연속 하락), limit_up(상한가(+29.5% 이상)), limit_down(하한가(-29.5% 이하)). event 를 비우면 이벤트별 건수와 상위 5건씩. '52주 신고가 종목', '거래량 터진 종목', '골든크로스 난 종목', '며칠째 오르는 종목' 같은 질문에. 일별 종가 기준(장중 아님).
+주가 이벤트 찾기 — 최근 N거래일(기본 5) 동안 전 종목에서 일어난 일: high_52w(52주 신고가(종가)), low_52w(52주 신저가(종가)), golden_cross(20일선이 60일선 위로), dead_cross(20일선이 60일선 아래로), volume_spike(거래대금 급증), up_streak(연속 상승), down_streak(연속 하락), limit_up(상한가(+29.5% 이상)), limit_down(하한가(-29.5% 이하)). event 를 비우면 이벤트별 건수와 상위 5건씩. '52주 신고가 종목', '거래량 터진 종목', '골든크로스 난 종목', '며칠째 오르는 종목' 같은 질문에. 일별 종가 기준(장중 아님). EN: 52-week high, volume spike, moving average cross.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -255,7 +280,7 @@
 
 ## `disclosures` — 수시공시
 
-수시공시 찾기(OpenDART 수치 정리) — 수주·증자·CB·소송·잠정실적·실적전망·최대주주·위험(관리·거래정지·감사의견·횡령·회생). 여러 종목은 stocks=[...](최대 20). 기간 기본: 한 종목 3년, 여러 종목 1년, 시장 전체 30일.
+수시공시 찾기(OpenDART 수치 정리) — 수주·증자·CB·소송·잠정실적·실적전망·최대주주·위험(관리·거래정지·감사의견·횡령·회생). 여러 종목은 stocks=[...](최대 20). 기간 기본: 한 종목 3년, 여러 종목 1년, 시장 전체 30일. EN: disclosures, rights offering, convertible bond, lawsuit.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -273,7 +298,7 @@
 
 ## `stake_changes` — 지분 변동
 
-지분 변동(OpenDART) — 5% 대량보유 보고(연기금·운용사 등)와 임원·주요주주 소유 보고. 종목을 주면 그 회사 보고 이력(보고자·직위·보유·증감·비율·사유), 없으면 시장 전체에서 최근 N일 늘거나 준 지분을 금액(증감 주식 × 현재 종가) 순으로. '임원이 많이 산 회사', '국민연금이 지분 늘린 회사' 같은 질문에. 현재 주주 구성·환원은 shareholders.
+지분 변동(OpenDART) — 5% 대량보유 보고(연기금·운용사 등)와 임원·주요주주 소유 보고. 종목을 주면 그 회사 보고 이력(보고자·직위·보유·증감·비율·사유), 없으면 시장 전체에서 최근 N일 늘거나 준 지분을 금액(증감 주식 × 현재 종가) 순으로. '임원이 많이 산 회사', '국민연금이 지분 늘린 회사' 같은 질문에. 현재 주주 구성·환원은 shareholders. EN: 5% ownership filings, insider trades.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -288,16 +313,17 @@
 
 ## `risk_check` — 위험 점검
 
-위험 점검 — 재무 위험 신호(자본잠식·연속적자·부채비율·이자보상·영업CF·주가급락)와 감사의견·최근 3년 공시(관리종목·거래정지·횡령·증자/CB·소송)·의무보유 해제 예정 물량으로 5단계 등급(1 낮음~5 위험) 산출. 여러 종목은 stocks=[...] 로 한 번에 요약 표 조회(최대 20개).
+위험 점검 — 재무 위험 신호(자본잠식·연속적자·부채비율·이자보상·영업CF·주가급락)와 감사의견·최근 3년 공시(관리종목·거래정지·횡령·증자/CB·소송)·의무보유 해제 예정 물량으로 5단계 등급(1 낮음~5 위험) 산출. 여러 종목은 stocks=[...] 로 한 번에 요약 표 조회(최대 20개). EN: risk check, red flags, audit opinion, dilution.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
 | `stock` |  | 종목코드(6자리) 또는 종목명 |
 | `stocks` |  | 여러 종목 한 번에 요약 (최대 20개) |
+| `include` |  | notes=여신·만기, career=임원 |
 
 ## `governance` — 감사·임원·직원
 
-감사·임원·직원 (최근 사업보고서) — 외부감사인·감사의견(당기·전기·전전기)·강조사항·핵심감사사항(KAM)·감사보수, 임원 명단(직위·등기·상근·담당·최대주주 관계·임기), 직원 수·평균 근속·1인 평균 급여. '감사인 바뀌었나', '감사의견', '이 회사 연봉', '등기임원 누구' 같은 질문에.
+감사·임원·직원 (최근 사업보고서) — 외부감사인·감사의견(당기·전기·전전기)·강조사항·핵심감사사항(KAM)·감사보수, 임원 명단(직위·등기·상근·담당·최대주주 관계·임기), 직원 수·평균 근속·1인 평균 급여. '감사인 바뀌었나', '감사의견', '이 회사 연봉', '등기임원 누구' 같은 질문에. EN: auditor, audit opinion, executives, employees, pay.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -306,7 +332,7 @@
 
 ## `disclosure_impact` — 공시 이후 주가 반응
 
-공시 이후 주가 반응 — 수시공시 분류별(공급계약·CB·유상증자·잠정실적·최대주주변경 등, 공급계약은 매출 대비 크기별)로 공시일 직전 종가 대비 공시일·5일·20일 뒤 지수 대비 초과수익의 평균·중앙값·오른 비율·95% 구간. stock 을 주면 그 회사 공시마다. '수주 공시 나면 주가 오르나', 'CB 발행 뒤 주가' 같은 질문에. 공시 목록은 disclosures.
+공시 이후 주가 반응 — 수시공시 분류별(공급계약·CB·유상증자·잠정실적·최대주주변경 등, 공급계약은 매출 대비 크기별)로 공시일 직전 종가 대비 공시일·5일·20일 뒤 지수 대비 초과수익의 평균·중앙값·오른 비율·95% 구간. stock 을 주면 그 회사 공시마다. '수주 공시 나면 주가 오르나', 'CB 발행 뒤 주가' 같은 질문에. 공시 목록은 disclosures. EN: price reaction after a disclosure, event study.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -319,19 +345,19 @@
 
 ## `calendar` — 일정
 
-배당·자사주 일정(날짜별) — 배당기준일·배당지급·주주명부기준일, 자사주매입종료(매입 기간·신탁 계약기간 끝)·자사주신탁보고(신탁 취득상황보고서 예정일), 의무보유해제(보호예수 해제 주식 수·발행주식 대비 %, 한국예탁결제원). 기본은 배당 일정(종목 지정 시 의무보유해제 포함), 나머지는 kinds. 종목 생략 시 시장 전체. 채권 이자는 bond_calendar.
+배당·자사주 일정(날짜별) — 배당기준일·배당지급·주주명부기준일, 자사주매입종료(매입 기간·신탁 계약기간 끝)·자사주신탁보고(신탁 취득상황보고서 예정일), 의무보유해제(보호예수 해제 주식 수·발행주식 대비 %, 한국예탁결제원). 기본은 배당 일정(종목 지정 시 의무보유해제 포함), 나머지는 kinds. 종목 생략 시 시장 전체. 채권 이자는 bond_calendar. EN: dividend record and payment dates, lock-up expiry.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
 | `stock` |  | 종목코드(6자리) 또는 종목명 |
 | `from` |  | 시작일 (기본 오늘) |
 | `to` |  |  |
-| `kinds` |  | 고른 종류만 (생략하면 기본 묶음) |
+| `kinds` |  | 고른 종류만 (생략하면 배당 일정) |
 | `limit` |  |  |
 
 ## `shareholders` — 주주와 환원
 
-주주와 환원 — returns: 연도별 DPS·배당총액·자사주 취득/처분/소각, 배당·자사주 결정 공시, 자사주 매입 프로그램별 진척(결과보고서·신탁 취득상황/해지결과보고서 기준 얼마 샀고 얼마 남았나) / ownership: 연도별 최대주주측 지분 변화(사업보고서). 기본 둘 다. 모두 DART 공시 기반.
+주주와 환원 — returns: 연도별 DPS·배당총액·자사주 취득/처분/소각, 배당·자사주 결정 공시, 자사주 매입 프로그램별 진척(결과보고서·신탁 취득상황/해지결과보고서 기준 얼마 샀고 얼마 남았나) / ownership: 연도별 최대주주측 지분 변화(사업보고서). 기본 둘 다. 모두 DART 공시 기반. EN: dividend history, DPS, share buyback, ownership.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -341,7 +367,7 @@
 
 ## `bonds` — 회사채 찾기
 
-회사채 조건 검색(여러 종목) — KRX 장내 회사채·금융채(만기 전)를 발행사·종목명·수익률·표면이율·잔존년수·등급·선/후순위·이자주기·체결 빈도로. 한 종목 상세는 bond. 체결 드문 종목은 수익률 왜곡 주의.
+회사채 조건 검색(여러 종목) — KRX 장내 회사채·금융채(만기 전)를 발행사·종목명·수익률·표면이율·잔존년수·등급·선/후순위·이자주기·체결 빈도로. 한 종목 상세는 bond. 체결 드문 종목은 수익률 왜곡 주의. EN: find Korea corporate bonds by issuer, rating, yield.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -365,7 +391,7 @@
 
 ## `bond` — 채권 상세
 
-채권 한 종목(ISIN·종목명) 상세 — 발행조건(순위·옵션·보증·금리·이자주기), 평가사별 등급, 일별 시세(가격·수익률·체결액면), 원리금 지급 내역·예정일, 같은 발행사 채권(금융위 공공데이터). 조건으로 찾기는 bonds.
+채권 한 종목(ISIN·종목명) 상세 — 발행조건(순위·옵션·보증·금리·이자주기), 평가사별 등급, 일별 시세(가격·수익률·체결액면), 원리금 지급 내역·예정일, 같은 발행사 채권(금융위 공공데이터). 조건으로 찾기는 bonds. EN: bond details by ISIN, coupon, rating, price, yield.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -374,7 +400,7 @@
 
 ## `bond_curve` — 회사채 금리 곡선
 
-회사채·국고채 금리 곡선 — 국고채 지표금리(2~30년, 1개월·1년 전 비교), 장내 회사채(선순위·옵션 없음)의 등급(AAA~BBB)×잔존만기 중앙 수익률과 국고채 대비 스프레드. stock 을 주면 그 회사 채권 스프레드(bp). '국고채 3년 금리', 'AA 3년 회사채 금리', '신용 스프레드' 같은 질문에.
+회사채·국고채 금리 곡선 — 국고채 지표금리(2~30년, 1개월·1년 전 비교), 장내 회사채(선순위·옵션 없음)의 등급(AAA~BBB)×잔존만기 중앙 수익률과 국고채 대비 스프레드. stock 을 주면 그 회사 채권 스프레드(bp). '국고채 3년 금리', 'AA 3년 회사채 금리', '신용 스프레드' 같은 질문에. EN: corporate bond yield curve by rating, credit spread.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -383,7 +409,7 @@
 
 ## `bond_calendar` — 채권 이자 일정
 
-채권 이자·원금 지급 일정(기간 내, 주식 일정은 calendar). 오늘 이전은 실제 지급(지급='지급됨', 원자료 actual=1), 이후는 예정(계산값, 공휴일 미반영). per_10k(표의 '1만원당_지급(원)') = 액면 1만원당 지급액(원리금 행은 원금 10,000원 포함). 가진 채권만은 bonds=[ISIN…].
+채권 이자·원금 지급 일정(기간 내, 주식 일정은 calendar). 오늘 이전은 실제 지급(지급='지급됨', 원자료 actual=1), 이후는 예정(계산값, 공휴일 미반영). per_10k(표의 '1만원당_지급(원)') = 액면 1만원당 지급액(원리금 행은 원금 10,000원 포함). 가진 채권만은 bonds=[ISIN…]. EN: bond coupon and principal payment schedule.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
@@ -396,15 +422,14 @@
 
 ## `paper_view` — 모의투자 조회 (계좌·잔고·원장·리더보드)
 
-모의투자 정보를 읽기 전용으로 조회합니다. what='leaderboard'(공개 랭킹), 'accounts'(내 계좌 목록), 'portfolio'(계좌 잔고·보유종목·손익·미체결), 'ledger'(주문·체결·불변 해시체인 원장).
+모의투자 정보를 읽기 전용으로 조회합니다. what='leaderboard'(공개 랭킹), 'accounts'(내 계좌 목록), 'portfolio'(계좌 잔고·보유종목·손익·미체결), 'ledger'(주문·체결·불변 해시체인 원장). EN: paper trading leaderboard, accounts, portfolio.
 
 | 입력 | 필수 | 설명 |
 |---|---|---|
-| `what` | 예 | 조회 대상: leaderboard | accounts | portfolio | ledger |
+| `what` | 예 | 조회 대상: leaderboard \| accounts \| portfolio \| ledger |
 | `account_id` |  | portfolio·ledger 조회 시 필수 (예: pa_xxxxxxxxxxxx) |
 | `mode` |  | leaderboard 모드 필터 |
 | `min_days` |  | leaderboard 최소 거래일수 (기본 0) |
 | `include_archived` |  | accounts 조회 시 종료 계좌 포함 여부 |
 | `limit` |  | 조회 건수 상한 (기본 30) |
 | `verify_chain` |  | ledger 조회 시 true면 SHA-256 해시체인 전체 무결성 검증 |
-

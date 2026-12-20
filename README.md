@@ -1,7 +1,9 @@
-# FinQuest 국내 주식·채권 MCP (Korean Stocks & DART MCP Server)
+# Korea Stock MCP Server — FinQuest 국내 주식·채권 MCP
 
 **실적이 왜 변했는지, 회사가 공시에 직접 쓴 문장으로 답하는 한국 주식 MCP 서버.**
 API 키·설치·로그인 없이 주소 하나로 Claude·ChatGPT·Claude Code·Cursor 에 연결합니다.
+
+A hosted MCP server for the Korean stock market (KOSPI·KOSDAQ): DART filings, financial statements, dividends, daily prices and corporate bonds. No API key, no install, one URL.
 
 ```
 https://mcp.finquest.space/public/mcp
@@ -16,7 +18,7 @@ English summary is [at the bottom](#english).
 한국 주식 MCP 서버는 여럿 있습니다. 대부분은 OpenDART API 를 그대로 불러 주거나 시세를 가져옵니다. FinQuest 는 공시를 **미리 읽고 정리해 둔 데이터**를 줍니다.
 
 - **회사가 밝힌 실적 변동 이유** — "영업이익이 왜 늘었어?"에 AI 의 추측이 아니라 회사가 정기보고서에 쓴 문장을 그대로 인용하고, 출처 번호와 DART 링크를 붙입니다.
-- **정리된 공시 약 9만 건** — 2016년 이후 사업·반기·분기보고서를 표준 양식으로 정리했습니다. 부문·제품·지역별 매출과 영업이익, 생산능력·가동률·시설투자·연구개발비를 분기 시계열로 봅니다 (부문 합계 검증 통과율 99.5%).
+- **정리된 공시 약 9만 건** — 2016년 이후 사업·반기·분기보고서를 표준 양식으로 정리했습니다. 부문·제품·지역별 매출과 영업이익, 생산능력·가동률·시설투자·연구개발비를 분기 시계열로 봅니다.
 - **전 종목 문장 검색** — 'HBM', '판가 인상', '가동률 하락'을 실적 변동 이유로 든 회사를 찾습니다.
 - **키 필요 없음** — OpenDART 인증키 발급, 로컬 설치, 회원가입이 필요 없습니다. 주소만 넣으면 됩니다.
 - **주가·회사채까지** — 금융위원회 공공데이터의 일별 주가·지수, 장내 회사채, 국고채·회사채 금리 곡선.
@@ -69,11 +71,11 @@ English summary is [at the bottom](#english).
 - 현대자동차에 납품하는 회사와 매출 비중
 - AA 등급 이상, 잔존 3년 이하 회사채 중 수익률 높은 순으로
 
-## 도구 (32개)
+## 도구 (34개)
 
 | 묶음 | 도구 |
 |---|---|
-| 종목 | `search` `company` `compare` `rank` `screen` |
+| 종목 | `search` `company` `stock_thesis` `compare` `rank` `screen` `etf` |
 | 실적·공시 정리 | `earnings` `earnings_season` `financials` `filing` `search_filings` |
 | 사업 내용 | `business_trend` `breakdown` `business_rank` `business_search` |
 | 시장·주가 | `market` `sectors` `price` `price_events` `technicals` `valuation` |
@@ -91,7 +93,7 @@ English summary is [at the bottom](#english).
 - 주가는 일별 종가이고 다음 영업일에 반영됩니다.
 - **없는 것**: 장중 실시간 시세, 외국인·기관 수급, 증권사 목표가·컨센서스, 해외·비상장 기업.
 
-공시를 정리한 참고 정보이며 매매를 권하거나 주가를 예측하지 않습니다. 중요한 숫자는 DART 원문으로 확인하세요.
+중요한 숫자는 DART 원문으로 확인하세요.
 
 ## 이 저장소
 
@@ -101,14 +103,25 @@ English summary is [at the bottom](#english).
 
 ## English
 
-**FinQuest** is a hosted, no-API-key MCP server for Korean listed companies (KOSPI/KOSDAQ, ~2,650 firms).
+**FinQuest** is a hosted Korea stock MCP server. It covers about 2,650 companies listed on KOSPI and KOSDAQ, needs no API key and no install, and connects with one URL.
 
-It answers *why* earnings changed with management's own sentences, quoted from DART periodic reports with source references. Behind it are ~90,000 normalized periodic reports (2016–): segment, product and region revenue time series, capacity and utilization, capex and R&D. It also covers financial statements, dividends and buybacks, material disclosures, 5% holder and insider trades, daily prices, listed corporate bonds and yield curves.
+Most Korean stock MCP servers pass OpenDART API calls through or fetch quotes. FinQuest serves data it has already read and organized from the filings:
 
-- Endpoint: `https://mcp.finquest.space/public/mcp` (Streamable HTTP, no auth)
-- Claude Code: `claude mcp add --transport http finquest-dart https://mcp.finquest.space/public/mcp`
-- 32 tools, listed in [`docs/tools.md`](docs/tools.md) (descriptions are in Korean)
-- Not included: intraday quotes, foreign/institutional flows, analyst consensus, overseas or unlisted companies
-- Free. Reference information only, not investment advice.
+- **Why earnings changed**, in management's own sentences quoted from DART periodic reports, with source references.
+- **About 90,000 normalized periodic reports since 2016**: revenue and operating profit by segment, product and region, capacity and utilization, capex and R&D, as quarterly time series.
+- **Financial statements, valuation and screening**: income statement, balance sheet, cash flow, PER/PBR bands, a multi-condition stock screener, rankings by dividend yield, ROE or market cap.
+- **Dividends and buybacks, material disclosures, 5% holders and insider trades, audit opinions and risk flags.**
+- **Daily prices and indices** (KOSPI, KOSDAQ, KOSPI200), **listed corporate bonds and yield curves**.
+
+| | |
+|---|---|
+| Endpoint | `https://mcp.finquest.space/public/mcp` (Streamable HTTP, no auth) |
+| Claude Code | `claude mcp add --transport http finquest-dart https://mcp.finquest.space/public/mcp` |
+| Claude, ChatGPT, Cursor | add the endpoint as a custom connector, or use [`examples/mcp.json`](examples/mcp.json) |
+| Tools | 34, listed in [`docs/tools.md`](docs/tools.md). Descriptions are in Korean with English keywords |
+| Sources | DART and OpenDART (Financial Supervisory Service), Financial Services Commission open data |
+| Price | Free |
+
+Not included: intraday quotes, foreign and institutional flows, analyst consensus, overseas or unlisted companies.
 
 Contact: master@finquest.space
