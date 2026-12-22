@@ -201,7 +201,7 @@ const columns = (s) => [...s].reduce((n, ch) => n + (/[\u1100-\u11ff\u3000-\u9ff
 const pad = (s, width, left) => (left ? s + " ".repeat(width - columns(s)) : " ".repeat(width - columns(s)) + s);
 
 export function render(results, { rate, terminal, years }) {
-  const header = ["", "시가총액", "순이익(4분기)", "반영된 성장(순이익)", "잉여현금(4분기)", "반영된 성장(현금)", "지난 3년 매출"];
+  const header = ["", "시가총액", "1년 순이익", "반영된 성장(순이익)", "1년 잉여현금", "반영된 성장(현금)", "3년 매출 성장"];
   const body = results.map((r) => [
     r.name,
     won(r.marketCap),
