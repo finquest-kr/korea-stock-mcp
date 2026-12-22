@@ -3,8 +3,6 @@
 **실적이 왜 변했는지, 회사가 공시에 직접 쓴 문장으로 답하는 한국 주식 MCP 서버.**
 API 키·설치·로그인 없이 주소 하나로 Claude·ChatGPT·Claude Code·Cursor 에 연결합니다.
 
-A hosted MCP server for the Korean stock market (KOSPI·KOSDAQ): DART filings, financial statements, dividends, daily prices and corporate bonds. No API key, no install, one URL.
-
 ```
 https://mcp.finquest.space/public/mcp
 ```
@@ -12,6 +10,35 @@ https://mcp.finquest.space/public/mcp
 [안내 페이지](https://mcp.finquest.space/) · [데모 영상 2분 27초](https://mcp.finquest.space/demo) · [웹 서비스](https://finquest.space/) · [Glama](https://glama.ai/mcp/connectors/space.finquest/finquest) · 공식 MCP 레지스트리 `space.finquest/korean-stock-mcp`
 
 English summary is [at the bottom](#english).
+
+## 지금 주가는 몇 % 성장을 전제로 하나
+
+```
+npx github:finquest-kr/korea-stock-mcp 삼성전자 SK하이닉스 현대차
+```
+
+| | 시가총액 | 순이익(최근 4분기) | 주가에 반영된 순이익 성장 | 지난 3년 매출 성장 |
+|---|---:|---:|---:|---:|
+| 삼성전자 | 1,164조 원 | 213조 원 | **연 -11.1%** | 연 3.3% |
+| SK하이닉스 | 866조 원 | 189조 원 | **연 -13.8%** | 연 29.6% |
+| 현대차 | 64조 원 | 7.6조 원 | **연 -4.7%** | 연 9.4% |
+| KB금융 | 49조 원 | 6.4조 원 | **연 -6.1%** | 해당 없음 |
+| 셀트리온 | 49조 원 | 1.3조 원 | **연 15.5%** | 연 22.1% |
+| NAVER | 24조 원 | 1.7조 원 | **연 2.4%** | 연 13.6% |
+| HD현대중공업 | 29조 원 | 2.4조 원 | **연 0.0%** | 연 24.8% |
+
+2026년 12월 18일 종가 기준입니다. 순이익이 앞으로 10년 동안 해마다 이 비율로 변하면 지금 시가총액이 나옵니다(요구수익률 10%, 그 뒤 성장률 3%). 삼성전자와 SK하이닉스가 마이너스인 것은, 시장이 지금 이익을 정점에 가깝게 본다는 뜻입니다.
+
+잉여현금흐름으로 계산한 값도 함께 나옵니다. `--rate 8` 처럼 요구수익률을 바꿀 수 있고, `--terminal`·`--years`·`--json` 도 있습니다. 종목은 이름이나 6자리 코드로 적습니다. Node 20 이상이면 되고 인증키는 필요 없습니다.
+
+Claude Code 에서는 플러그인으로 넣고 "삼성전자 주가에 뭐가 반영돼 있어?"라고 물으면, 같은 계산에 회사가 공시에 쓴 실적 변동 이유와 부문 실적까지 붙여 답합니다.
+
+```
+/plugin marketplace add finquest-kr/korea-stock-mcp
+/plugin install korea-stock@finquest-korea
+```
+
+답이 안 나오는 경우: 최근 4분기가 적자인 회사, 네 분기가 이어서 있지 않은 회사. 큰 종목 40개를 넣어 보니 37개에서 답이 나왔습니다. 순이익은 분기별 지배주주 순이익을 더한 값이라 서버가 주는 PER 과 어긋나는 종목이 있습니다(40개 중 4개).
 
 ## 무엇이 다른가
 
@@ -21,7 +48,7 @@ English summary is [at the bottom](#english).
 - **정리된 공시 약 9만 건** — 2016년 이후 사업·반기·분기보고서를 표준 양식으로 정리했습니다. 부문·제품·지역별 매출과 영업이익, 생산능력·가동률·시설투자·연구개발비를 분기 시계열로 봅니다.
 - **전 종목 문장 검색** — 'HBM', '판가 인상', '가동률 하락'을 실적 변동 이유로 든 회사를 찾습니다.
 - **키 필요 없음** — OpenDART 인증키 발급, 로컬 설치, 회원가입이 필요 없습니다. 주소만 넣으면 됩니다.
-- **주가·회사채까지** — 금융위원회 공공데이터의 일별 주가·지수, 장내 회사채, 국고채·회사채 금리 곡선.
+- **주가·회사채까지** — 일별 주가·지수, 장내 회사채, 국고채·회사채 금리 곡선.
 
 대상은 코스피·코스닥 상장사 약 2,650곳입니다. 무료입니다.
 
@@ -88,7 +115,7 @@ English summary is [at the bottom](#english).
 
 ## 데이터와 한계
 
-- 출처: 금융감독원 전자공시(DART·OpenDART), 금융위원회 공공데이터.
+- 출처: DART, 금융위원회.
 - 매일 새로 제출된 보고서를 정리합니다. 최신 분기는 보고서 제출(분기 끝 약 45일 뒤) 뒤에 반영됩니다.
 - 주가는 일별 종가이고 다음 영업일에 반영됩니다.
 - **없는 것**: 장중 실시간 시세, 외국인·기관 수급, 증권사 목표가·컨센서스, 해외·비상장 기업.
@@ -97,13 +124,19 @@ English summary is [at the bottom](#english).
 
 ## 이 저장소
 
-서버는 호스팅으로 운영하며 이 저장소에는 연결 방법, 도구 문서, 설정 예시가 있습니다. 서버 코드는 들어 있지 않습니다. 오류 제보와 추가했으면 하는 데이터는 [Issues](../../issues) 에 남겨 주세요. 문의: master@finquest.space
+계산 도구와 스킬, 연결 방법, 도구 문서가 있습니다([MIT](LICENSE)). 데이터 서버는 호스팅으로 운영하며 서버 코드는 들어 있지 않습니다. 오류 제보와 추가했으면 하는 데이터는 [Issues](../../issues) 에 남겨 주세요. 문의: master@finquest.space
 
 ---
 
 ## English
 
 **FinQuest** is a hosted Korea stock MCP server. It covers about 2,650 companies listed on KOSPI and KOSDAQ, needs no API key and no install, and connects with one URL.
+
+What growth is a Korean stock's price already assuming? One command, no API key (output in Korean):
+
+```
+npx github:finquest-kr/korea-stock-mcp 005930 000660
+```
 
 Most Korean stock MCP servers pass OpenDART API calls through or fetch quotes. FinQuest serves data it has already read and organized from the filings:
 
@@ -119,7 +152,7 @@ Most Korean stock MCP servers pass OpenDART API calls through or fetch quotes. F
 | Claude Code | `claude mcp add --transport http finquest-dart https://mcp.finquest.space/public/mcp` |
 | Claude, ChatGPT, Cursor | add the endpoint as a custom connector, or use [`examples/mcp.json`](examples/mcp.json) |
 | Tools | 34, listed in [`docs/tools.md`](docs/tools.md). Descriptions are in Korean with English keywords |
-| Sources | DART and OpenDART (Financial Supervisory Service), Financial Services Commission open data |
+| Sources | DART, Financial Services Commission |
 | Price | Free |
 
 Not included: intraday quotes, foreign and institutional flows, analyst consensus, overseas or unlisted companies.

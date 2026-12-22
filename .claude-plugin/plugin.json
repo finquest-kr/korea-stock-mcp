@@ -1,0 +1,13 @@
+{
+  "name": "korea-stock",
+  "version": "1.0.0",
+  "description": "코스피·코스닥 공시·재무·주가 MCP(인증키 없음)와, 지금 주가가 몇 % 성장을 전제로 하는지 계산하는 스킬. Korean stock data and a reverse DCF skill.",
+  "author": { "name": "FinQuest", "url": "https://github.com/finquest-kr" },
+  "homepage": "https://github.com/finquest-kr/korea-stock-mcp",
+  "repository": "https://github.com/finquest-kr/korea-stock-mcp",
+  "license": "MIT",
+  "keywords": ["korea-stock", "dart", "valuation", "reverse-dcf", "국내주식"],
+  "mcpServers": {
+    "finquest-dart": { "type": "http", "url": "https://mcp.finquest.space/public/mcp" }
+  }
+}

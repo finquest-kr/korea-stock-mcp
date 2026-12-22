@@ -1,0 +1,11 @@
+{
+  "name": "finquest-korea",
+  "owner": { "name": "FinQuest", "url": "https://github.com/finquest-kr" },
+  "plugins": [
+    {
+      "name": "korea-stock",
+      "source": "./",
+      "description": "코스피·코스닥 공시·재무·주가 MCP(인증키 없음)와, 지금 주가가 몇 % 성장을 전제로 하는지 계산하는 스킬."
+    }
+  ]
+}

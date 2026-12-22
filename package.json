@@ -1,0 +1,14 @@
+{
+  "name": "@finquest/korea-stock",
+  "version": "1.0.0",
+  "description": "지금 주가는 몇 % 성장을 전제로 하나. 코스피·코스닥 역DCF 계산, 인증키 없음.",
+  "type": "module",
+  "bin": { "priced-in": "skills/priced-in-korea/scripts/priced-in.mjs" },
+  "files": ["skills"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/finquest-kr/korea-stock-mcp.git" },
+  "homepage": "https://github.com/finquest-kr/korea-stock-mcp",
+  "keywords": ["mcp", "korea-stock", "dart", "kospi", "reverse-dcf", "valuation", "claude"],
+  "license": "MIT"
+}
