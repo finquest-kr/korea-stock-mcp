@@ -1,4 +1,10 @@
-# Korea Stock MCP Server — FinQuest 국내 주식·채권 MCP
+# 한국 주식 MCP 서버 — Korea Stock MCP Server (FinQuest)
+
+코스피·코스닥 약 2,650곳의 DART 공시, 재무제표, 주가, 배당, 회사채를 주소 하나로 Claude·ChatGPT·Cursor 에 연결하는 한국 주식 MCP 서버입니다. 인증키, 설치, 로그인이 필요 없습니다.
+
+```
+https://mcp.finquest.space/public/mcp
+```
 
 [English](#english) · [MCP 서버 주소](#mcp-서버-주소)
 
@@ -116,6 +122,8 @@ https://mcp.finquest.space/public/mcp
 | 기타 | `paper_view` |
 
 도구별 설명은 [`docs/tools.md`](docs/tools.md) 에 있습니다. 서버의 `tools/list` 응답에서 그대로 만든 목록입니다.
+
+같은 자료를 웹에서 바로 볼 수 있습니다: [2026년 3분기 흑자전환 기업](https://finquest.space/company/rank/turnaround) · [영업이익 증가율 순위](https://finquest.space/company/rank/op-growth) · [배당수익률 순위](https://finquest.space/company/rank/dividend) · [상장사 평균 연봉 순위](https://finquest.space/company/rank/salary) · [업종별 실적](https://finquest.space/company)
 
 ## 데이터와 한계
 
